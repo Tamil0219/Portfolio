@@ -1,0 +1,251 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-hand: "Caveat", cursive, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-ivory: #F7F3E9;
+  --color-paper: #EAE1D1;
+  --color-charcoal: #111411;
+  --color-forest: #173C32;
+  --color-sage: #A6B29A;
+  --color-bronze: #B78A53;
+  --color-softwhite: #FDFBF6;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: light dark;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #111411;
+  color: #111411;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Paper grain overlay effect */
+.bg-paper-texture {
+  background-color: #F7F3E9;
+  background-image: radial-gradient(rgba(183, 138, 83, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.bg-dark-texture {
+  background-color: #111411;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* ── PAGE TURNING & PAPER LEAF TRANSITIONS ── */
+.page-section {
+  position: relative;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.6s ease;
+  transform-origin: top center;
+}
+
+/* Page curl bottom shadow between sections */
+.page-curl-divider {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 28px;
+  background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.22));
+  pointer-events: none;
+  z-index: 20;
+}
+
+.page-curl-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 18px;
+  background: linear-gradient(to top, transparent, rgba(0, 0, 0, 0.15));
+  pointer-events: none;
+  z-index: 20;
+}
+
+/* Realistic paper leaf edge simulation */
+.paper-leaf-edge {
+  box-shadow: 
+    0 1px 1px rgba(0,0,0,0.08), 
+    0 4px 8px rgba(0,0,0,0.06), 
+    0 12px 24px rgba(0,0,0,0.12),
+    0 24px 48px -12px rgba(0,0,0,0.25);
+}
+
+/* Dog-eared paper fold corner */
+.dog-ear-corner {
+  position: relative;
+}
+.dog-ear-corner::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 36px 36px 0;
+  border-color: transparent #EAE1D1 transparent transparent;
+  box-shadow: -2px 2px 4px rgba(0, 0, 0, 0.15);
+  pointer-events: none;
+  z-index: 10;
+}
+.dog-ear-corner::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 36px 36px 0 0;
+  border-color: #F7F3E9 transparent transparent transparent;
+  pointer-events: none;
+  z-index: 11;
+}
+
+/* Certificate Ornate Guilloché Double Border */
+.certificate-frame {
+  background-color: #FCF9F2;
+  box-shadow: 
+    inset 0 0 40px rgba(183, 138, 83, 0.1),
+    0 10px 30px -5px rgba(0,0,0,0.25),
+    0 0 0 1px rgba(183, 138, 83, 0.3);
+}
+
+.certificate-inner-border {
+  border: 2px solid #B78A53;
+  outline: 1px solid rgba(183, 138, 83, 0.4);
+  outline-offset: 4px;
+}
+
+/* Official Rubber Stamp effect */
+.rubber-stamp {
+  border: 2px dashed #173C32;
+  color: #173C32;
+  text-transform: uppercase;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  transform: rotate(-4deg);
+  opacity: 0.85;
+  letter-spacing: 0.15em;
+  mask-image: radial-gradient(circle, black 80%, transparent 100%);
+}
+
+/* ── 3D MAGAZINE BOOK & PAGE TURN SYSTEM ── */
+.magazine-viewport {
+  perspective: 2500px;
+  perspective-origin: center center;
+}
+
+.magazine-book-spine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 28px;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.12) 40%, transparent 100%);
+  pointer-events: none;
+  z-index: 35;
+}
+
+.magazine-page-leaf {
+  transform-style: preserve-3d;
+  transform-origin: left center;
+  backface-visibility: hidden;
+}
+
+/* Realistic stacked page leaf lines on book edges */
+.magazine-edge-stack {
+  background: repeating-linear-gradient(
+    to right,
+    #EAE1D1,
+    #EAE1D1 1.5px,
+    #FDFBF6 2px,
+    #FDFBF6 3px
+  );
+  box-shadow: inset 1px 0 2px rgba(0,0,0,0.1), 3px 0 8px rgba(0,0,0,0.15);
+}
+
+/* Interactive Page Corner Curl */
+.page-corner-curl {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 60px;
+  height: 60px;
+  cursor: pointer;
+  z-index: 40;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.page-corner-curl::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 0 45px 45px;
+  border-color: transparent transparent #B78A53 transparent;
+  box-shadow: -3px -3px 8px rgba(0,0,0,0.3);
+  transition: all 0.25s ease;
+}
+.page-corner-curl:hover::before {
+  border-width: 0 0 65px 65px;
+  border-color: transparent transparent #d4a366 transparent;
+}
+.page-corner-curl::after {
+  content: "TURN";
+  position: absolute;
+  bottom: 6px;
+  right: 6px;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #111411;
+  pointer-events: none;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #111411;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #B78A53;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #d4a366;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
